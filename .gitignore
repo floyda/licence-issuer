@@ -1,2 +1,12 @@
+# Cargo build output
+/target/
+# airlock and the build
 .airlock/
 out/
+# Editor, OS and local files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+.env
+*.rs.bk
