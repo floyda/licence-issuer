@@ -7,8 +7,8 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh \
  && RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo sh /tmp/rustup-init.sh -y \
-      --default-toolchain 1.100.1 --profile minimal --no-modify-path \
+      --default-toolchain 1.100.1 --profile minimal --component rustfmt --component clippy --no-modify-path \
  && rm /tmp/rustup-init.sh \
- && for t in cargo rustc rustdoc; do ln -s /usr/local/rustup/toolchains/1.100.1-*/bin/$t /usr/local/bin/$t; done \
+ && for t in cargo rustc rustdoc rustfmt cargo-fmt cargo-clippy clippy-driver; do ln -s /usr/local/rustup/toolchains/1.100.1-*/bin/$t /usr/local/bin/$t; done \
  && chmod -R a+rX /usr/local/rustup
-RUN cargo --version && rustc --version
+RUN cargo --version && rustc --version && cargo fmt --version && cargo clippy --version
